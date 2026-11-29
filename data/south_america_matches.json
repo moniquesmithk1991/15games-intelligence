@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T13:08:49.580616+00:00",
+  "updated_at": "2026-11-29T19:00:49.784391+00:00",
   "source_type": "third-party ESPN, not official AFA/CBF",
   "matches": [
     {
@@ -105183,6 +105183,30 @@
       "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard?dates=20261129&limit=100"
     },
     {
+      "id": "401937337",
+      "league": "ARG2",
+      "date": "2026-12-02T20:00Z",
+      "home": "Colón (Santa Fe)",
+      "away": "Tristán Suárez",
+      "home_goals": null,
+      "away_goals": null,
+      "status": "pre",
+      "source": "ESPN public scoreboard",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.2/scoreboard?dates=20261202&limit=100"
+    },
+    {
+      "id": "401937355",
+      "league": "ARG2",
+      "date": "2026-12-02T20:00Z",
+      "home": "Deportivo Madryn",
+      "away": "Atlanta",
+      "home_goals": null,
+      "away_goals": null,
+      "status": "pre",
+      "source": "ESPN public scoreboard",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.2/scoreboard?dates=20261202&limit=100"
+    },
+    {
       "id": "401841338",
       "league": "BRA1",
       "date": "2026-12-03T00:30Z",
@@ -105301,6 +105325,30 @@
       "status": "pre",
       "source": "ESPN public scoreboard",
       "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1/scoreboard?dates=20261202&limit=100"
+    },
+    {
+      "id": "401937354",
+      "league": "ARG2",
+      "date": "2026-12-06T20:00Z",
+      "home": "Atlanta",
+      "away": "Deportivo Madryn",
+      "home_goals": null,
+      "away_goals": null,
+      "status": "pre",
+      "source": "ESPN public scoreboard",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.2/scoreboard?dates=20261206&limit=100"
+    },
+    {
+      "id": "401937353",
+      "league": "ARG2",
+      "date": "2026-12-06T20:00Z",
+      "home": "Tristán Suárez",
+      "away": "Colón (Santa Fe)",
+      "home_goals": null,
+      "away_goals": null,
+      "status": "pre",
+      "source": "ESPN public scoreboard",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.2/scoreboard?dates=20261206&limit=100"
     }
   ],
   "errors": []
