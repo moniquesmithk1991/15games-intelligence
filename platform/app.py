@@ -36,7 +36,7 @@ def admin():
 @app.get("/api/admin/status", dependencies=[Depends(require_admin)])
 def admin_status(response: Response):
     response.headers["Cache-Control"] = "no-store"
-    return {"mode":"research","database":"not_connected","models":"not_connected","odds":"disabled","publishing":"disabled","billing":"disabled"}
+    return integration_status()
 
 from fastapi import Request
 from history_store import ingest, summary
@@ -189,3 +189,15 @@ def invite_member(data:MemberInvitation):
 def deactivate_member(member_id:int,confirmation:PublishConfirmation):
     try: return membership_store.deactivate(member_id)
     except ValueError as e: raise HTTPException(400,str(e))
+
+@app.get("/api/admin/integration",dependencies=[Depends(require_admin)])
+def integration_status():
+    checks={}
+    for name,fn in (("history",summary),("models",registry),("results",results_store.report),("publishing",lambda: {"articles":len(publishing_store.listing(public=True))}),("membership",lambda: {"counts":membership_store.listing()["counts"]})):
+        try:
+            d=fn()
+            if name=="results": d={k:v for k,v in d.items() if k!="archive"}
+            checks[name]={"status":"reachable","data":d}
+        except Exception:
+            checks[name]={"status":"unavailable"}
+    return {"mode":"research","checks":checks,"odds_enabled":os.getenv("FIFTEEN_ODDS_ENABLED")=="1" and bool(os.getenv("ODDS_API_KEY")),"fixture_inference_enabled":False,"billing_enabled":False,"production_ready":False}
