@@ -1,8 +1,13 @@
 """Research previews only; no network calls or automatic publishing."""
 import private_inference
 from fixture_service import utc
+import team_identity
+def matched_predict(league,home,away,kickoff):
+    d,_,_=private_inference.load(str(private_inference.root()))
+    f=team_identity.resolve(d,dict(league=league,home=home,away=away,kickoff=kickoff))
+    return private_inference.predict(**f)
 def preview(fixtures, predictor=None):
-    predictor=predictor or private_inference.predict
+    predictor=predictor or matched_predict
     if len(fixtures)>50: raise ValueError("Maximum 50 fixtures per analysis")
     out=[]
     for f in fixtures:
