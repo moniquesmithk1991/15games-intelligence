@@ -201,3 +201,16 @@ def integration_status():
         except Exception:
             checks[name]={"status":"unavailable"}
     return {"mode":"research","checks":checks,"odds_enabled":os.getenv("FIFTEEN_ODDS_ENABLED")=="1" and bool(os.getenv("ODDS_API_KEY")),"fixture_inference_enabled":False,"billing_enabled":False,"production_ready":False}
+
+import private_inference
+class PrivateFixture(BaseModel):
+    league: str = Field(min_length=1,max_length=160)
+    home: str = Field(min_length=1,max_length=160)
+    away: str = Field(min_length=1,max_length=160)
+    kickoff: str = Field(max_length=64)
+@app.get("/api/admin/v12/status",dependencies=[Depends(require_admin)])
+def v12_status(): return private_inference.status()
+@app.post("/api/admin/v12/predict",dependencies=[Depends(require_admin)])
+def v12_predict(data:PrivateFixture):
+    try: return private_inference.predict(**data.model_dump())
+    except (ValueError,ImportError) as e: raise HTTPException(400,str(e))
