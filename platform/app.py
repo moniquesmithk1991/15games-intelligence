@@ -60,3 +60,21 @@ async def history_import(request: Request):
         return await run_in_threadpool(ingest,bytes(data),request.headers["x-import-source"][:500])
     except (ValueError, UnicodeError) as e:
         raise HTTPException(400,str(e))
+
+from model_engine import analyze, registry
+from pydantic import BaseModel, Field
+class Scenario(BaseModel):
+    home_xg: float = Field(ge=0.15, le=5)
+    away_xg: float = Field(ge=0.15, le=5)
+@app.get("/admin/models", include_in_schema=False, dependencies=[Depends(require_admin)])
+def models_page():
+    return FileResponse(ROOT / "private_ui" / "models.html", headers={"Cache-Control":"no-store"})
+@app.get("/api/admin/models", dependencies=[Depends(require_admin)])
+def models_registry(response: Response):
+    response.headers["Cache-Control"]="no-store"
+    return registry()
+@app.post("/api/admin/models/scenario", dependencies=[Depends(require_admin)])
+def model_scenario(scenario: Scenario, response: Response):
+    response.headers["Cache-Control"]="no-store"
+    try: return analyze(scenario.home_xg,scenario.away_xg)
+    except ValueError as e: raise HTTPException(400,str(e))
