@@ -78,3 +78,25 @@ def model_scenario(scenario: Scenario, response: Response):
     response.headers["Cache-Control"]="no-store"
     try: return analyze(scenario.home_xg,scenario.away_xg)
     except ValueError as e: raise HTTPException(400,str(e))
+
+import fixture_service
+from typing import Literal
+class ManualFixtures(BaseModel):
+    csv: str = Field(max_length=2000000)
+class LiveFixtures(BaseModel):
+    sport: str
+    confirm: Literal[True]
+@app.get("/admin/fixtures", include_in_schema=False, dependencies=[Depends(require_admin)])
+def fixtures_page():
+    return FileResponse(ROOT / "private_ui" / "fixtures.html", headers={"Cache-Control":"no-store"})
+@app.get("/api/admin/fixtures/config", dependencies=[Depends(require_admin)])
+def fixtures_config():
+    return {"sports":fixture_service.SPORTS,"enabled":os.getenv("FIFTEEN_ODDS_ENABLED")=="1" and bool(os.getenv("ODDS_API_KEY"))}
+@app.post("/api/admin/fixtures/manual", dependencies=[Depends(require_admin)])
+def fixtures_manual(data: ManualFixtures):
+    try: return fixture_service.manual(data.csv)
+    except (ValueError,TypeError,AttributeError) as e: raise HTTPException(400,str(e))
+@app.post("/api/admin/fixtures/live", dependencies=[Depends(require_admin)])
+def fixtures_live(data: LiveFixtures):
+    try: return fixture_service.fetch(data.sport)
+    except ValueError as e: raise HTTPException(400,str(e))
