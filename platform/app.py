@@ -163,3 +163,29 @@ def archive_prediction(data:ResearchPrediction):
 def archive_result(data:ManualResult):
     try: return results_store.settle(data.model_dump())
     except ValueError as e: raise HTTPException(400,str(e))
+
+import membership_store
+class MemberInvitation(BaseModel):
+    email: str = Field(min_length=3,max_length=254)
+@app.get("/members",include_in_schema=False)
+def members_page():
+    return FileResponse(ROOT/"public"/"members.html")
+@app.get("/api/plans")
+def membership_plans():
+    return {"plans":membership_store.plans(),"billing_enabled":False}
+@app.get("/admin/members",include_in_schema=False,dependencies=[Depends(require_admin)])
+def admin_members_page():
+    return FileResponse(ROOT/"private_ui"/"members.html",headers={"Cache-Control":"no-store"})
+@app.get("/api/admin/members",dependencies=[Depends(require_admin)])
+def admin_members(response:Response):
+    response.headers["Cache-Control"]="no-store"
+    return membership_store.listing()
+@app.post("/api/admin/members",dependencies=[Depends(require_admin)])
+def invite_member(data:MemberInvitation):
+    if os.getenv("FIFTEEN_MEMBER_REGISTRY_ENABLED")!="1": raise HTTPException(503,"Invitation registry disabled")
+    try: return membership_store.invite(data.email)
+    except ValueError as e: raise HTTPException(400,str(e))
+@app.post("/api/admin/members/{member_id}/deactivate",dependencies=[Depends(require_admin)])
+def deactivate_member(member_id:int,confirmation:PublishConfirmation):
+    try: return membership_store.deactivate(member_id)
+    except ValueError as e: raise HTTPException(400,str(e))
