@@ -100,3 +100,32 @@ def fixtures_manual(data: ManualFixtures):
 def fixtures_live(data: LiveFixtures):
     try: return fixture_service.fetch(data.sport)
     except ValueError as e: raise HTTPException(400,str(e))
+
+import publishing_store
+class ArticleDraft(BaseModel):
+    title: str = Field(min_length=1,max_length=160)
+    body: str = Field(min_length=1,max_length=20000)
+    category: Literal["Daily analysis","Research update","Methodology"]
+class PublishConfirmation(BaseModel):
+    confirm: Literal[True]
+@app.get("/analysis",include_in_schema=False)
+def public_analysis():
+    return FileResponse(ROOT/"public"/"analysis.html")
+@app.get("/api/articles")
+def public_articles():
+    return publishing_store.listing(public=True)
+@app.get("/admin/publishing",include_in_schema=False,dependencies=[Depends(require_admin)])
+def publishing_page():
+    return FileResponse(ROOT/"private_ui"/"publishing.html",headers={"Cache-Control":"no-store"})
+@app.get("/api/admin/articles",dependencies=[Depends(require_admin)])
+def admin_articles(response: Response):
+    response.headers["Cache-Control"]="no-store"
+    return publishing_store.listing()
+@app.post("/api/admin/articles",dependencies=[Depends(require_admin)])
+def create_article(draft: ArticleDraft):
+    try: return publishing_store.create(draft.title,draft.body,draft.category)
+    except ValueError as e: raise HTTPException(400,str(e))
+@app.post("/api/admin/articles/{article_id}/publish",dependencies=[Depends(require_admin)])
+def publish_article(article_id:int,confirmation:PublishConfirmation):
+    try: return publishing_store.publish(article_id)
+    except ValueError as e: raise HTTPException(409,str(e))
