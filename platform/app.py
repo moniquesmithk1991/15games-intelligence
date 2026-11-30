@@ -214,3 +214,10 @@ def v12_status(): return private_inference.status()
 def v12_predict(data:PrivateFixture):
     try: return private_inference.predict(**data.model_dump())
     except (ValueError,ImportError) as e: raise HTTPException(400,str(e))
+
+import fixture_predictions
+class FixtureBatch(BaseModel):
+    fixtures: list[PrivateFixture] = Field(min_length=1,max_length=50)
+@app.post("/api/admin/fixtures/analyze",dependencies=[Depends(require_admin)])
+def analyze_fixtures(data:FixtureBatch):
+    return fixture_predictions.preview([f.model_dump() for f in data.fixtures])
