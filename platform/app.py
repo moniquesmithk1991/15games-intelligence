@@ -227,3 +227,23 @@ import prospective
 def archive_model_fixture(data:PrivateFixture):
     try: return prospective.archive(data.model_dump())
     except (ValueError,ImportError) as e: raise HTTPException(400,str(e))
+
+import settlement_engine
+class ResultEvidence(BaseModel):
+    fixture_id: str = Field(max_length=160)
+    league: str = Field(max_length=160)
+    home: str = Field(max_length=160)
+    away: str = Field(max_length=160)
+    kickoff: str = Field(max_length=64)
+    status: Literal["finished","postponed","abandoned","cancelled","pending"]
+    score_type: Literal["regulation","other"]
+    hg: int | None = Field(default=None,ge=0,le=99)
+    ag: int | None = Field(default=None,ge=0,le=99)
+    source: str = Field(min_length=1,max_length=500)
+class ResultBatch(BaseModel):
+    records: list[ResultEvidence] = Field(min_length=1,max_length=100)
+@app.post("/api/admin/results/batch",dependencies=[Depends(require_admin)])
+def settle_batch(data:ResultBatch):
+    return settlement_engine.settle_batch([r.model_dump() for r in data.records])
+@app.get("/api/admin/results/analytics",dependencies=[Depends(require_admin)])
+def model_analytics(): return settlement_engine.analytics()
