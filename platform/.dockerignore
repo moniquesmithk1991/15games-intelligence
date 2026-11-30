@@ -1,0 +1,8 @@
+.git
+.venv
+.env*
+private/
+*.csv
+*.joblib
+*.sqlite*
+__pycache__
