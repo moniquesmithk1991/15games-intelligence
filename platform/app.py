@@ -129,3 +129,37 @@ def create_article(draft: ArticleDraft):
 def publish_article(article_id:int,confirmation:PublishConfirmation):
     try: return publishing_store.publish(article_id)
     except ValueError as e: raise HTTPException(409,str(e))
+
+import results_store
+from model_engine import MARKETS
+class ResearchPrediction(BaseModel):
+    fixture_id: str = Field(min_length=1,max_length=160)
+    league: str = Field(min_length=1,max_length=160)
+    home: str = Field(min_length=1,max_length=160)
+    away: str = Field(min_length=1,max_length=160)
+    kickoff: str = Field(max_length=64)
+    market: str = Field(max_length=40)
+    probability: float = Field(ge=0,le=1)
+class ManualResult(BaseModel):
+    fixture_id: str = Field(min_length=1,max_length=160)
+    hg: int | None = Field(default=None,ge=0,le=99)
+    ag: int | None = Field(default=None,ge=0,le=99)
+    void: bool = False
+    source: str = Field(min_length=1,max_length=500)
+@app.get("/admin/results",include_in_schema=False,dependencies=[Depends(require_admin)])
+def results_page():
+    return FileResponse(ROOT/"private_ui"/"results.html",headers={"Cache-Control":"no-store"})
+@app.get("/api/admin/results",dependencies=[Depends(require_admin)])
+def results_report(response: Response):
+    response.headers["Cache-Control"]="no-store"
+    return results_store.report()
+@app.get("/api/admin/results/markets",dependencies=[Depends(require_admin)])
+def results_markets(): return MARKETS
+@app.post("/api/admin/results/predictions",dependencies=[Depends(require_admin)])
+def archive_prediction(data:ResearchPrediction):
+    try: return results_store.record(data.model_dump())
+    except ValueError as e: raise HTTPException(400,str(e))
+@app.post("/api/admin/results/settle",dependencies=[Depends(require_admin)])
+def archive_result(data:ManualResult):
+    try: return results_store.settle(data.model_dump())
+    except ValueError as e: raise HTTPException(400,str(e))
