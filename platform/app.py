@@ -37,3 +37,26 @@ def admin():
 def admin_status(response: Response):
     response.headers["Cache-Control"] = "no-store"
     return {"mode":"research","database":"not_connected","models":"not_connected","odds":"disabled","publishing":"disabled","billing":"disabled"}
+
+from fastapi import Request
+from history_store import ingest, summary
+from starlette.concurrency import run_in_threadpool
+@app.get("/admin/history", include_in_schema=False, dependencies=[Depends(require_admin)])
+def history_page():
+    return FileResponse(ROOT / "private_ui" / "history.html", headers={"Cache-Control":"no-store"})
+@app.get("/api/admin/history", dependencies=[Depends(require_admin)])
+def history_summary(response: Response):
+    response.headers["Cache-Control"]="no-store"
+    return summary()
+@app.post("/api/admin/history/import", dependencies=[Depends(require_admin)])
+async def history_import(request: Request):
+    if request.headers.get("content-type") != "application/octet-stream" or not request.headers.get("x-import-source"):
+        raise HTTPException(415,"CSV upload requires explicit import header")
+    data=bytearray()
+    async for chunk in request.stream():
+        if len(data)+len(chunk)>100*1024*1024: raise HTTPException(413,"Maximum upload is 100 MiB")
+        data.extend(chunk)
+    try:
+        return await run_in_threadpool(ingest,bytes(data),request.headers["x-import-source"][:500])
+    except (ValueError, UnicodeError) as e:
+        raise HTTPException(400,str(e))
