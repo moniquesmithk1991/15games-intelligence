@@ -221,3 +221,9 @@ class FixtureBatch(BaseModel):
 @app.post("/api/admin/fixtures/analyze",dependencies=[Depends(require_admin)])
 def analyze_fixtures(data:FixtureBatch):
     return fixture_predictions.preview([f.model_dump() for f in data.fixtures])
+
+import prospective
+@app.post("/api/admin/fixtures/archive",dependencies=[Depends(require_admin)])
+def archive_model_fixture(data:PrivateFixture):
+    try: return prospective.archive(data.model_dump())
+    except (ValueError,ImportError) as e: raise HTTPException(400,str(e))
