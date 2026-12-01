@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T01:54:29.755640+00:00",
+  "updated_at": "2026-12-01T08:34:56.890583+00:00",
   "source_type": "third-party ESPN, not official AFA/CBF",
   "matches": [
     {
@@ -105327,18 +105327,6 @@
       "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1/scoreboard?dates=20261202&limit=100"
     },
     {
-      "id": "401937353",
-      "league": "ARG2",
-      "date": "2026-12-06T20:00Z",
-      "home": "Tristán Suárez",
-      "away": "Colón (Santa Fe)",
-      "home_goals": null,
-      "away_goals": null,
-      "status": "pre",
-      "source": "ESPN public scoreboard",
-      "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.2/scoreboard?dates=20261206&limit=100"
-    },
-    {
       "id": "401937453",
       "league": "ARG1",
       "date": "2026-12-06T20:00Z",
@@ -105368,6 +105356,18 @@
       "date": "2026-12-06T22:00Z",
       "home": "Atlanta",
       "away": "Deportivo Madryn",
+      "home_goals": null,
+      "away_goals": null,
+      "status": "pre",
+      "source": "ESPN public scoreboard",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.2/scoreboard?dates=20261206&limit=100"
+    },
+    {
+      "id": "401937353",
+      "league": "ARG2",
+      "date": "2026-12-07T00:00Z",
+      "home": "Tristán Suárez",
+      "away": "Colón (Santa Fe)",
       "home_goals": null,
       "away_goals": null,
       "status": "pre",
