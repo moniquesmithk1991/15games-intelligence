@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T01:24:58.951926+00:00",
+  "updated_at": "2026-12-07T07:45:27.975644+00:00",
   "source_type": "third-party ESPN, not official AFA/CBF",
   "matches": [
     {
@@ -105356,9 +105356,9 @@
       "date": "2026-12-07T00:00Z",
       "home": "Tristán Suárez",
       "away": "Colón (Santa Fe)",
-      "home_goals": null,
-      "away_goals": null,
-      "status": "in",
+      "home_goals": 1,
+      "away_goals": 1,
+      "status": "post",
       "source": "ESPN public scoreboard",
       "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.2/scoreboard?dates=20261206&limit=100"
     },
@@ -105368,9 +105368,9 @@
       "date": "2026-12-07T01:00Z",
       "home": "Rosario Central",
       "away": "Boca Juniors",
-      "home_goals": null,
-      "away_goals": null,
-      "status": "in",
+      "home_goals": 2,
+      "away_goals": 0,
+      "status": "post",
       "source": "ESPN public scoreboard",
       "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard?dates=20261206&limit=100"
     }
