@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T13:31:59.475586+00:00",
+  "updated_at": "2026-12-08T01:27:05.810639+00:00",
   "source_type": "third-party ESPN, not official AFA/CBF",
   "matches": [
     {
@@ -105373,6 +105373,30 @@
       "status": "post",
       "source": "ESPN public scoreboard",
       "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard?dates=20261206&limit=100"
+    },
+    {
+      "id": "401938870",
+      "league": "ARG2",
+      "date": "2026-12-12T20:00Z",
+      "home": "Colón (Santa Fe)",
+      "away": "Deportivo Madryn",
+      "home_goals": null,
+      "away_goals": null,
+      "status": "pre",
+      "source": "ESPN public scoreboard",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.2/scoreboard?dates=20261212&limit=100"
+    },
+    {
+      "id": "401938808",
+      "league": "ARG1",
+      "date": "2026-12-12T22:00Z",
+      "home": "Rosario Central",
+      "away": "River Plate",
+      "home_goals": null,
+      "away_goals": null,
+      "status": "pre",
+      "source": "ESPN public scoreboard",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard?dates=20261212&limit=100"
     }
   ],
   "errors": []
