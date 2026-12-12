@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T19:33:15.297390+00:00",
+  "updated_at": "2026-12-12T01:46:25.571079+00:00",
   "source_type": "third-party ESPN, not official AFA/CBF",
   "matches": [
     {
@@ -105397,6 +105397,18 @@
       "status": "pre",
       "source": "ESPN public scoreboard",
       "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.2/scoreboard?dates=20261213&limit=100"
+    },
+    {
+      "id": "401938815",
+      "league": "ARG2",
+      "date": "2026-12-19T23:00Z",
+      "home": "Deportivo Madryn",
+      "away": "Colón (Santa Fe)",
+      "home_goals": null,
+      "away_goals": null,
+      "status": "pre",
+      "source": "ESPN public scoreboard",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.2/scoreboard?dates=20261219&limit=100"
     }
   ],
   "errors": []
