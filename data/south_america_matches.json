@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T12:53:17.273260+00:00",
+  "updated_at": "2026-12-19T21:14:24.814812+00:00",
   "source_type": "third-party ESPN, not official AFA/CBF",
   "matches": [
     {
@@ -105406,7 +105406,7 @@
       "away": "Colón (Santa Fe)",
       "home_goals": null,
       "away_goals": null,
-      "status": "pre",
+      "status": "in",
       "source": "ESPN public scoreboard",
       "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.2/scoreboard?dates=20261219&limit=100"
     }
